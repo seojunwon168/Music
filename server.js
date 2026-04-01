@@ -11,10 +11,11 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-const db = new sqlite3.Database(path.join(__dirname, 'music_share.db'), (err) => {
+const dbPath = process.env.VERCEL ? path.join('/tmp', 'music_share.db') : path.join(__dirname, 'music_share.db');
+const db = new sqlite3.Database(dbPath, (err) => {
     if (err) console.error("Database connection error:", err.message);
     else {
-        console.log("Connected to music_share.db");
+        console.log("Connected to music_share.db at", dbPath);
         seedData();
     }
 });
@@ -109,4 +110,8 @@ app.delete('/api/posts/:id', (req, res) => {
     });
 });
 
-app.listen(PORT, () => console.log(`Server is running on http://localhost:${PORT}`));
+if (require.main === module) {
+    app.listen(PORT, () => console.log(`Server is running on http://localhost:${PORT}`));
+}
+
+module.exports = app;
