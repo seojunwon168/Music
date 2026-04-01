@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이페이지 | K-MusicShare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <nav class="glass-nav">
+        <div class="nav-content">
+            <a href="index.html" style="text-decoration:none; color:inherit;">
+                <h1 class="logo"><i class="fa-solid fa-music"></i> K-MusicShare</h1>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">둘러보기</a>
+                <a href="mypage.html" class="active">마이페이지</a>
+                <a href="#" onclick="logout()" class="btn-login">로그아웃</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="text-center" style="padding: 3rem 0;">
+            <div class="avatar-large" style="margin: 0 auto;"><span id="userInitial">U</span></div>
+            <h2 class="mt-3"><span id="userName" class="highlight">사용자</span>님의 음악 공간</h2>
+            <p class="text-muted mt-3">내가 추천한 명곡들을 관리할 수 있습니다.</p>
+        </section>
+
+        <section class="feed-section">
+            <div class="feed-header">
+                <h3>나의 추천글 관리</h3>
+            </div>
+            <div class="posts-grid" id="myPostsContainer">
+                <div class="loading-spinner"><i class="fa-solid fa-circle-notch fa-spin"></i> 음악을 불러오고 있어요...</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Edit Post Modal -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h2>추천글 수정</h2>
+                <button class="close-btn" id="closeEditModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="editPostForm">
+                <input type="hidden" id="editPostId">
+                <div class="form-group">
+                    <label>추천글 제목</label>
+                    <input type="text" id="editPostTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>추천 이유 및 감상평</label>
+                    <textarea id="editPostContent" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>태그</label>
+                    <input type="text" id="editMoodTag">
+                </div>
+                <button type="submit" class="btn-primary w-100 mt-3">수정하기</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="mypage.js"></script>
+</body>
+</html>
