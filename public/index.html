@@ -34,6 +34,8 @@
             <button class="btn-primary" id="openModalBtn"><i class="fa-solid fa-pen-to-square"></i> 추천글 작성하기</button>
         </section>
 
+
+
         <section class="feed-section">
             <div class="feed-header">
                 <h3>최신 추천 음악</h3>
@@ -98,6 +100,61 @@
             <button class="btn-social naver w-100 mt-3" onclick="handleSocialLogin('naver')">
                 <span style="font-weight:900; margin-right:8px;">N</span> 네이버로 계속하기
             </button>
+        </div>
+    </div>
+
+    <!-- Song Info Modal -->
+    <div class="modal-overlay" id="songInfoModal">
+        <div class="modal-content text-center" style="max-width: 400px; padding: 2rem;">
+            <div class="modal-header" style="margin-bottom: 1rem;">
+                <h3 style="font-size: 1.2rem;">앨범 정보</h3>
+                <button class="close-btn" onclick="document.getElementById('songInfoModal').classList.remove('active')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="songInfoLoading" style="padding: 2rem 0; color: var(--text-muted);">
+                <i class="fa-solid fa-spinner fa-spin fa-2x"></i>
+                <p style="margin-top: 1rem;">정보를 불러오는 중입니다...</p>
+            </div>
+            <div id="songInfoContent" class="hidden">
+                <img id="infoCover" src="" alt="Album Cover" style="width: 200px; height: 200px; object-fit: cover; border-radius: 16px; margin: 0 auto 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                <h3 id="infoTitle" style="font-size: 1.5rem; margin-bottom: 0.3rem;">Song Title</h3>
+                <p id="infoArtist" style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 1.5rem;">Artist Name</p>
+                
+                <div style="background: rgba(0,0,0,0.2); border-radius: 12px; padding: 1.2rem; text-align: left; font-size: 0.95rem;">
+                    <div style="display: flex; margin-bottom: 0.8rem;">
+                        <span style="color: var(--text-muted); width: 80px;">앨범명</span>
+                        <span id="infoAlbum" style="flex: 1; font-weight: 500; color: white;">Album</span>
+                    </div>
+                    <div style="display: flex; margin-bottom: 0.8rem;">
+                        <span style="color: var(--text-muted); width: 80px;">발매일</span>
+                        <span id="infoDate" style="flex: 1; font-weight: 500; color: white;">Date</span>
+                    </div>
+                    <div style="display: flex;">
+                        <span style="color: var(--text-muted); width: 80px;">장르</span>
+                        <span id="infoGenre" style="flex: 1; font-weight: 500; color: var(--secondary);">Genre</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Sticky Music Player -->
+    <div id="stickyPlayer" class="sticky-player hidden">
+        <audio id="audioElement" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+        <div class="player-content">
+            <div class="player-info">
+                <img src="https://via.placeholder.com/50/333333/ffffff?text=Music" id="playerCover" alt="Cover">
+                <div class="player-text">
+                    <h5 id="playerTitle">선택된 곡이 없습니다</h5>
+                    <p id="playerArtist">아티스트</p>
+                </div>
+            </div>
+            <div class="player-controls">
+                <button class="btn-control" id="playPauseBtn"><i class="fa-solid fa-play"></i></button>
+                <div class="progress-container" id="progressContainer">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <button id="closePlayerBtn" class="btn-control close-player"><i class="fa-solid fa-xmark"></i></button>
+            </div>
         </div>
     </div>
 

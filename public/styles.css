@@ -502,3 +502,163 @@ body {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
 }
+
+/* Modal Extensions */
+.hidden { display: none !important; }
+#songInfoModal .modal-content {
+    background: rgba(20, 22, 33, 0.98); /* 불투명도를 높여 배경 겹침 방지 */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8); /* 그림자 강화 */
+}
+
+/* Post Card Click Separation */
+.post-card {
+    cursor: default;
+    position: relative;
+}
+
+.clickable-info {
+    cursor: pointer;
+    transition: background 0.3s;
+    border-radius: 12px;
+}
+
+.clickable-info:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Overlay play button */
+.music-info {
+    position: relative;
+}
+
+.music-overlay-play {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--primary);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.2s;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    cursor: pointer;
+}
+
+.music-info:hover .music-overlay-play {
+    opacity: 1;
+}
+
+.music-overlay-play:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* Global Sticky Player */
+.sticky-player {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    background: rgba(15, 17, 26, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--glass-border);
+    padding: 1rem 0;
+    z-index: 2000;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.sticky-player:not(.hidden) {
+    transform: translateY(0);
+}
+
+.player-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 30%;
+}
+
+.player-info img {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.player-text h5 {
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+.player-text p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    width: 60%;
+    justify-content: flex-end;
+}
+
+.btn-control {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.3s, transform 0.2s;
+}
+
+.btn-control:hover {
+    color: var(--primary-light);
+    transform: scale(1.1);
+}
+
+.btn-control.close-player {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+}
+
+.progress-container {
+    width: 100%;
+    max-width: 400px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--secondary), var(--primary-light));
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.1s linear;
+}

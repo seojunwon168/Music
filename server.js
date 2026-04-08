@@ -16,7 +16,38 @@ const db = new sqlite3.Database(dbPath, (err) => {
     if (err) console.error("Database connection error:", err.message);
     else {
         console.log("Connected to music_share.db at", dbPath);
-        seedData();
+        db.serialize(() => {
+            db.run(`CREATE TABLE IF NOT EXISTS users (
+                user_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                username VARCHAR(50) NOT NULL UNIQUE,
+                email VARCHAR(100) NOT NULL UNIQUE,
+                password_hash VARCHAR(255) NOT NULL,
+                profile_image_url VARCHAR(255),
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )`);
+            db.run(`CREATE TABLE IF NOT EXISTS music (
+                music_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                title VARCHAR(200) NOT NULL,
+                artist VARCHAR(100) NOT NULL,
+                album_name VARCHAR(200),
+                album_cover_url VARCHAR(255),
+                release_date DATE,
+                genre VARCHAR(50),
+                external_link VARCHAR(255)
+            )`);
+            db.run(`CREATE TABLE IF NOT EXISTS posts (
+                post_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                music_id INTEGER NOT NULL,
+                title VARCHAR(100) NOT NULL,
+                content TEXT NOT NULL,
+                mood_tag VARCHAR(50),
+                views INTEGER DEFAULT 0,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )`, () => {
+                seedData();
+            });
+        });
     }
 });
 
@@ -62,7 +93,7 @@ app.get('/api/posts', (req, res) => {
     let query = `
         SELECT p.post_id, p.title as post_title, p.content, p.mood_tag, p.views, p.created_at,
                u.username, u.profile_image_url, u.user_id,
-               m.title as music_title, m.artist, m.album_cover_url, m.genre
+               m.title as music_title, m.artist, m.album_cover_url, m.genre, m.external_link as preview_url
         FROM posts p
         JOIN users u ON p.user_id = u.user_id
         JOIN music m ON p.music_id = m.music_id
@@ -81,9 +112,9 @@ app.get('/api/posts', (req, res) => {
 });
 
 app.post('/api/posts', (req, res) => {
-    const { user_id, music_title, artist, post_title, content, mood_tag } = req.body;
-    db.run('INSERT INTO music (title, artist, genre, album_cover_url) VALUES (?, ?, ?, ?)', 
-        [music_title, artist, 'User Added', 'https://via.placeholder.com/150/333333/ffffff?text=Music'], function(err) {
+    const { user_id, music_title, artist, post_title, content, mood_tag, album_cover_url, preview_url } = req.body;
+    db.run('INSERT INTO music (title, artist, genre, album_cover_url, external_link) VALUES (?, ?, ?, ?, ?)', 
+        [music_title, artist, 'User Added', album_cover_url || 'https://via.placeholder.com/150/333333/ffffff?text=Music', preview_url || null], function(err) {
         if (err) return res.status(500).json({ error: err.message });
         const music_id = this.lastID;
         db.run('INSERT INTO posts (user_id, music_id, title, content, mood_tag) VALUES (?, ?, ?, ?, ?)', 
